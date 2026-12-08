@@ -4,6 +4,7 @@
 
 	export let question: string;
 	export let onNextClick: () => void;
+	export let onChangeLevelClick: () => void;
 
 	let card: HTMLDivElement;
 
@@ -15,7 +16,12 @@
 	<h1 class="visually-hidden">Most Likely To</h1>
 	<p class="question" aria-live="polite">{question}</p>
 
-	<Button onClick={onNextClick}>See next</Button>
+	<div class="actions">
+		<Button onClick={onNextClick}>See next</Button>
+		<button type="button" class="change-level" on:click={onChangeLevelClick}>
+			Change spiciness
+		</button>
+	</div>
 </div>
 
 <style>
@@ -27,8 +33,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		height: 70vh;
-		max-height: 600px;
+		min-height: min(70vh, 600px);
 		width: 100%;
 		max-width: 500px;
 
@@ -46,6 +51,25 @@
 		white-space: nowrap;
 	}
 
+	.actions {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.change-level {
+		border: 0;
+		padding: 0.25rem;
+		background: none;
+		color: var(--color-text-dark);
+		font-family: Inter;
+		font-size: 0.95rem;
+		font-weight: 600;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
 	.question {
 		font-family: 'Raleway';
 		font-weight: 500;
@@ -56,7 +80,7 @@
 	@media screen and (max-height: 400px) {
 		.card {
 			padding: 1rem;
-			height: initial;
+			min-height: initial;
 		}
 
 		.question {
