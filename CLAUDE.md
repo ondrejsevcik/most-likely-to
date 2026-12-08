@@ -25,7 +25,7 @@ Node 22.x per `engines`. Prettier style: tabs, single quotes, no trailing commas
 - `src/routes/+layout.ts` sets `prerender = true`; `@sveltejs/adapter-static` in `svelte.config.js` writes the site to `build/`. There is no server code; don't add `+server.ts` or server `load` functions.
 - `Card.svelte` / `Button.svelte` live alongside the route rather than in `$lib`. Components use Svelte 4-style `export let` props (running on Svelte 5).
 - Global styles and CSS custom properties (e.g. `--color-orange`) are in `src/routes/styles.css`; fonts come from `@fontsource` packages.
-- Deployment: `wrangler.jsonc` serves `build/` as Workers static assets on the custom domain `most-likely-to.ondrejsevcik.com`. Cloudflare Workers Builds (connected in the Cloudflare dashboard) runs `npm run build` + `npx wrangler deploy`. Analytics is Cloudflare Web Analytics, enabled in the dashboard (no snippet in the code).
+- Deployment: `wrangler.jsonc` serves `build/` as Workers static assets on the custom domain `most-likely-to.ondrejsevcik.com`. Cloudflare Workers Builds (connected in the Cloudflare dashboard) runs `npm run build` + `npx wrangler deploy`. Analytics is server-side only: Cloudflare zone HTTP traffic analytics for `ondrejsevcik.com`, filtered by host. There is no analytics script in the page; don't add one unless asked.
 
 ## Known TODOs
 
