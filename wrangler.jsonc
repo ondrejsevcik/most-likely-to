@@ -8,5 +8,7 @@
 	},
 	"routes": [{ "pattern": "most-likely-to.ondrejsevcik.com", "custom_domain": true }],
 	// Needed by `wrangler preview`, which Workers Builds runs for non-main branches.
-	"previews": {}
+	"previews": {},
+	// Give each branch preview a https://<branch>-most-likely-to.<subdomain>.workers.dev URL.
+	"preview_urls": true
 }
