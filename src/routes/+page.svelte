@@ -1,20 +1,23 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Card from './Card.svelte';
-	import type { PageData } from './$types';
+	import { questions } from '$lib/questions';
+	import { createShuffleBag } from '$lib/shuffle';
 
-	export let data: PageData;
+	const nextQuestion = createShuffleBag(questions);
 
-	let question: string = data.question;
+	// Empty in the prerendered HTML; picked in the browser so every visit starts differently.
+	let question = '';
 
-	async function showNext() {
-		const response = await fetch('/api/question');
-		const json = await response.json();
-		question = json.question;
+	function showNext() {
+		question = nextQuestion();
 	}
+
+	onMount(showNext);
 </script>
 
 <svelte:head>
-	<title>Most Likey To</title>
+	<title>Most Likely To</title>
 </svelte:head>
 
 <Card {question} onNextClick={showNext} />

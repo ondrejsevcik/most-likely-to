@@ -54,25 +54,24 @@ npm run lint    # Verify code style and lint rules
 src/
 ├── routes/                    # SvelteKit pages and components
 │   ├── +layout.svelte        # Main app layout
+│   ├── +layout.ts            # Prerenders everything (static site)
 │   ├── +page.svelte          # Homepage (main question display)
-│   ├── +page.ts              # Homepage data loading
 │   ├── Card.svelte           # Question display card component
 │   ├── Button.svelte         # Button component
-│   ├── api/question/         # API endpoint for random questions
 │   └── styles.css            # Global styles
 ├── lib/
-│   └── server/
-│       └── questions.ts      # Database of 345 questions
+│   ├── questions.ts          # Database of 345 questions
+│   └── shuffle.ts            # Shuffle bag for picking questions
 └── app.html                  # HTML template
 ```
 
 ### Key Files and Their Purpose
 
-- `src/lib/server/questions.ts` - Contains 345 "Most Likely To" questions as a TypeScript array
-- `src/routes/api/question/+server.ts` - API endpoint that returns random questions
+- `src/lib/questions.ts` - Contains 345 "Most Likely To" questions as a TypeScript array
 - `src/routes/+page.svelte` - Main page that displays questions and handles "See next" clicks
 - `package.json` - Defines npm scripts and dependencies
-- `svelte.config.js` - SvelteKit configuration with Vercel adapter
+- `svelte.config.js` - SvelteKit configuration with the static adapter
+- `wrangler.jsonc` - Cloudflare Workers static assets and custom domain config
 - `vite.config.ts` - Vite build configuration
 - `playwright.config.ts` - E2E test configuration
 - `eslint.config.js` - ESLint configuration for TypeScript and Svelte
@@ -81,7 +80,7 @@ src/
 
 ### Adding New Questions
 
-Edit `src/lib/server/questions.ts` and add new strings to the `questions` array. Each question should start with "Most likely to".
+Edit `src/lib/questions.ts` and add new strings to the `questions` array. Each question should start with "Most likely to".
 
 ### Playwright Testing Issues
 
@@ -91,9 +90,9 @@ Edit `src/lib/server/questions.ts` and add new strings to the `questions` array.
 
 ### Build and Deployment
 
-- **Vercel deployment**: Configured via `svelte.config.js` with `@sveltejs/adapter-vercel`
+- **Cloudflare deployment**: Static build (`@sveltejs/adapter-static`) served by Cloudflare Workers static assets; Cloudflare Workers Builds deploys on push to `main`
 - **Production build**: Always test with `npm run build && npm run preview`
-- **No CI/CD**: Only dependabot.yml exists for dependency updates
+- **No GitHub CI/CD**: deploys run in Cloudflare Workers Builds
 
 ### Node.js Version Requirements
 
@@ -113,7 +112,7 @@ After making any changes, **ALWAYS**:
 
 1. **Run the build process**: `npm run build` - should complete without errors
 2. **Test development server**: `npm run dev` and verify application loads at http://localhost:5173/
-3. **Test question functionality**: Click "See next" multiple times to ensure API works
+3. **Test question functionality**: Click "See next" multiple times to ensure new questions appear
 4. **Test production build**: `npm run preview` and verify functionality at http://localhost:4173/
 5. **Run linting**: `npm run lint` and `npm run format` to ensure code quality
 6. **Verify responsiveness**: Test the UI works on different screen sizes
@@ -122,9 +121,9 @@ After making any changes, **ALWAYS**:
 
 - **Frontend**: SvelteKit with TypeScript
 - **Styling**: CSS with custom properties, mobile-responsive design
-- **API**: Single endpoint `/api/question` returns random questions
+- **API**: None, the questions are bundled and picked in the browser
 - **Data**: Static array of 345 questions in TypeScript file
-- **Deployment**: Vercel with SSR and static generation
+- **Deployment**: Cloudflare Workers static assets, fully prerendered
 - **Fonts**: Inter and Raleway loaded from @fontsource packages
 
 **Remember**: This is a simple, focused application. Keep changes minimal and always test the core functionality of displaying random questions.
