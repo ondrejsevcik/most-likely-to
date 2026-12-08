@@ -15,3 +15,8 @@ body {
 	background-color: var(--color-bg-dark);
 	color: white;
 }
+
+/* Stop iOS Safari from zooming on a quick double tap (e.g. tapping "See next" twice). Pinch zoom still works. */
+html {
+	touch-action: manipulation;
+}
