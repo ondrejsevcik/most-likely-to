@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Button from './Button.svelte';
 	import Card from './Card.svelte';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { levels, questionsFor, type Level } from '$lib/questions';
 	import { createShuffleBag } from '$lib/shuffle';
 
@@ -13,6 +13,12 @@
 	let question = '';
 	let selected: Level[] = ['family'];
 	let nextQuestion: () => string;
+	let mounted = false;
+	let intro: HTMLElement;
+
+	// One shuffle bag per selection, so going back and starting again with the same levels
+	// keeps the "no repeats until every question was shown" promise.
+	const bags = new Map<string, () => string>();
 
 	// Remember the group's last pick. Storage can be unavailable (private mode), so ignore errors.
 	onMount(() => {
@@ -25,6 +31,7 @@
 		} catch {
 			// keep the default
 		}
+		mounted = true;
 	});
 
 	function toggle(level: Level) {
@@ -46,13 +53,18 @@
 	}
 
 	function start() {
-		nextQuestion = createShuffleBag(questionsFor(selected));
+		const key = selected.join();
+		if (!bags.has(key)) bags.set(key, createShuffleBag(questionsFor(selected)));
+		nextQuestion = bags.get(key)!;
 		showNext();
 		started = true;
 	}
 
-	function backToStart() {
+	async function backToStart() {
 		started = false;
+		// The card's focused button is gone, so move focus to the Start button.
+		await tick();
+		intro.querySelector<HTMLButtonElement>('.bottom > button')?.focus();
 	}
 </script>
 
@@ -63,7 +75,8 @@
 {#if started}
 	<Card {question} onNextClick={showNext} onChangeLevelClick={backToStart} />
 {:else}
-	<section class="intro">
+	<!-- data-ready marks hydration, so tests don't click before handlers are attached. -->
+	<section class="intro" bind:this={intro} data-ready={mounted || undefined}>
 		<div>
 			<h1>Most Likely To</h1>
 			<p class="lead">
@@ -86,6 +99,10 @@
 							type="button"
 							class="chip"
 							aria-pressed={selected.includes(level.id)}
+							aria-disabled={selected.length === 1 && selected[0] === level.id}
+							title={selected.length === 1 && selected[0] === level.id
+								? 'Pick another level first'
+								: undefined}
 							on:click={() => toggle(level.id)}
 						>
 							<span aria-hidden="true">{level.emoji}</span>
