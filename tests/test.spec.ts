@@ -19,5 +19,5 @@ test('"See next" shows a different question', async ({ page }) => {
 test('page explains the game', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.getByRole('heading', { name: 'Most Likely To' })).toBeVisible();
-	await expect(page.getByText('everyone points at who fits best')).toBeVisible();
+	await expect(page.getByText('talk about who fits best')).toBeVisible();
 });

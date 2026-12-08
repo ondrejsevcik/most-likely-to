@@ -23,7 +23,7 @@
 
 <header>
 	<h1>Most Likely To</h1>
-	<p class="rules">Read it out loud. On 3, everyone points at who fits best.</p>
+	<p class="rules">Read it out loud and talk about who fits best, and why.</p>
 </header>
 
 <Card {question} onNextClick={showNext} />

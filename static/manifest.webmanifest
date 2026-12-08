@@ -1,7 +1,7 @@
 {
 	"name": "Most Likely To",
 	"short_name": "Most Likely To",
-	"description": "A free party game for friends. Read the question out loud, then everyone points at who fits best.",
+	"description": "A free party game for friends. Read a question out loud, talk about who fits best, and find out new things about each other.",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#0b1924",
