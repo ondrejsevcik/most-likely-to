@@ -20,7 +20,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		height: 65vh;
+		height: 70vh;
 		max-height: 600px;
 		width: 100%;
 		max-width: 500px;

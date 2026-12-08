@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A single-page SvelteKit (TypeScript) app that shows random "Most Likely To" party-game questions. It is built to fully static files and served by Cloudflare Workers static assets at https://most-likely-to.ondrejsevcik.com. Keep changes minimal; the core flow is: page shows a question, "See next" loads another.
+A single-page SvelteKit (TypeScript) app that shows random "Most Likely To" party-game questions. It is built to fully static files and served by Cloudflare Workers static assets at https://most-likely-to.ondrejsevcik.com. Keep changes minimal; the core flow is: start screen, then "Start" shows a question and "See next" loads another.
 
 ## Commands
 
@@ -36,7 +36,7 @@ Local secrets go in gitignored `.env` or `.dev.vars`. Before committing, check t
 ## Architecture
 
 - `src/lib/questions.ts`: the whole question "database", a plain string array (~345 entries). It ships to the browser (the repo is open source anyway). New questions go here and should start with "Most likely to".
-- `src/routes/+page.svelte`: picks questions client-side with a shuffle bag from `src/lib/shuffle.ts` (no repeats until every question was shown). The first question is picked in `onMount`; the prerendered HTML shows a welcome line in the card instead.
+- `src/routes/+page.svelte`: picks questions client-side with a shuffle bag from `src/lib/shuffle.ts` (no repeats until every question was shown). It opens on a start screen (title, how to play, Start button); the prerendered HTML is that screen, and questions are picked in the browser after Start.
 - `src/routes/+layout.ts` sets `prerender = true`; `@sveltejs/adapter-static` in `svelte.config.js` writes the site to `build/`. There is no server code; don't add `+server.ts` or server `load` functions.
 - `Card.svelte` / `Button.svelte` live alongside the route rather than in `$lib`. Components use Svelte 4-style `export let` props (running on Svelte 5).
 - `src/app.html` holds the meta description, Open Graph tags and manifest link. `static/` has the share image (`og-image.png`, 1200×630), app icons and `manifest.webmanifest`. Regenerate the share image if the card design changes.

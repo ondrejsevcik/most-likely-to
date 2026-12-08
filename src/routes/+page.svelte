@@ -1,55 +1,99 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import Button from './Button.svelte';
 	import Card from './Card.svelte';
 	import { questions } from '$lib/questions';
 	import { createShuffleBag } from '$lib/shuffle';
 
 	const nextQuestion = createShuffleBag(questions);
 
-	// The prerendered HTML shows this welcome text; the first question is picked in the browser
-	// so every visit starts differently.
-	let question = 'Get your friends together and tap "See next" for a question.';
+	// The start screen is what the prerendered HTML shows. Questions are picked in the browser,
+	// so every game starts differently.
+	let started = false;
+	let question = '';
 
 	function showNext() {
 		question = nextQuestion();
 	}
 
-	onMount(showNext);
+	function start() {
+		showNext();
+		started = true;
+	}
 </script>
 
 <svelte:head>
 	<title>Most Likely To – a free party game for friends</title>
 </svelte:head>
 
-<header>
-	<h1>Most Likely To</h1>
-	<p class="rules">Read it out loud and talk about who fits best, and why.</p>
-</header>
+{#if started}
+	<Card {question} onNextClick={showNext} />
+{:else}
+	<section class="intro">
+		<div>
+			<h1>Most Likely To</h1>
+			<p class="lead">
+				A free party game for friends. Read a question out loud and talk about who fits best.
+			</p>
+			<ol>
+				<li>Get together and open this on one phone.</li>
+				<li>Read the question out loud.</li>
+				<li>Talk about who fits best, and ask for the story behind it.</li>
+			</ol>
+			<p class="note">No points, no sign-up. Just good conversations.</p>
+		</div>
 
-<Card {question} onNextClick={showNext} />
+		<Button onClick={start}>Start</Button>
+	</section>
+{/if}
 
 <style>
-	header {
+	.intro {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2rem;
 		width: 100%;
 		max-width: 500px;
-		margin-bottom: 1rem;
-		text-align: center;
+		min-height: 70vh;
+		padding: 2rem 1rem 1rem;
+		font-family: Inter;
+		--button-shadow-color: var(--color-orange);
 	}
 
 	h1 {
-		font-family: Inter;
+		font-size: 1.1rem;
 		font-weight: 600;
-		font-size: 1rem;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--color-orange);
 	}
 
-	.rules {
-		margin-top: 0.25rem;
-		font-family: Inter;
-		font-size: 0.95rem;
-		line-height: 1.4;
-		opacity: 0.85;
+	.lead {
+		margin-top: 1rem;
+		font-size: 1.75rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	ol {
+		margin-top: 2rem;
+		padding-left: 1.25rem;
+		font-size: 1.1rem;
+		line-height: 1.5;
+	}
+
+	li + li {
+		margin-top: 0.5rem;
+	}
+
+	li::marker {
+		color: var(--color-orange);
+		font-weight: 600;
+	}
+
+	.note {
+		margin-top: 1.5rem;
+		font-size: 1rem;
+		opacity: 0.75;
 	}
 </style>
