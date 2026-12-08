@@ -11,6 +11,7 @@ test('"Start" shows a question', async ({ page }) => {
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Start' }).click();
 	await expect(page.locator('.question')).toContainText('Most likely');
+	await expect(page.getByRole('button', { name: 'See next' })).toBeFocused();
 });
 
 test('"See next" shows a different question', async ({ page }) => {

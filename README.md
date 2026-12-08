@@ -6,7 +6,7 @@ A free party game for friends. Play it at **[most-likely-to.ondrejsevcik.com](ht
 
 ## How to play
 
-1. Get your group together and open the site on one phone.
+1. Get your group together, open the site on one phone and tap **Start**.
 2. Read the question out loud, for example "Most likely to live in a van".
 3. Talk about who fits best. Some groups point at someone right away, others discuss and make their case. Play it however you like.
 4. Ask for the story behind it. There are no points; the fun is in the conversation and what you find out about each other. Then tap **See next**.

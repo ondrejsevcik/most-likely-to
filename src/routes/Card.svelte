@@ -1,12 +1,19 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Button from './Button.svelte';
 
 	export let question: string;
 	export let onNextClick: () => void;
+
+	let card: HTMLDivElement;
+
+	// The card replaces the start screen, so move keyboard focus to "See next".
+	onMount(() => card.querySelector('button')?.focus());
 </script>
 
-<div class="card">
-	<p class="question">{question}</p>
+<div class="card" bind:this={card}>
+	<h1 class="visually-hidden">Most Likely To</h1>
+	<p class="question" aria-live="polite">{question}</p>
 
 	<Button onClick={onNextClick}>See next</Button>
 </div>
@@ -28,6 +35,15 @@
 		padding: 1rem;
 		padding-top: 3rem;
 		gap: 0.5rem;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	.question {
