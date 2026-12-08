@@ -18,6 +18,16 @@ A single-page SvelteKit (TypeScript) app that shows random "Most Likely To" part
 
 Node 22.x per `engines`. Prettier style: tabs, single quotes, no trailing commas, width 100.
 
+## Public repo: no secrets or personal data
+
+This repository is public. Never commit:
+
+- Secrets: API tokens, Cloudflare or other credentials, `.env` / `.dev.vars` contents.
+- Cloudflare account details: account ID, zone ID, Worker or deployment IDs, dashboard URLs. `wrangler.jsonc` deliberately has no `account_id`; Workers Builds supplies it.
+- Personal data (PII): email addresses, phone numbers, IP addresses, real names other than the author's, screenshots of dashboards.
+
+Local secrets go in gitignored `.env` or `.dev.vars`. Before committing, check the diff for any of the above; when unsure, leave it out and ask.
+
 ## Architecture
 
 - `src/lib/questions.ts`: the whole question "database", a plain string array (~345 entries). It ships to the browser (the repo is open source anyway). New questions go here and should start with "Most likely to".
