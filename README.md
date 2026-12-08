@@ -14,3 +14,7 @@ A free party game for friends. Play it at **[most-likely-to.ondrejsevcik.com](ht
 There are more than 300 questions, and you won't see the same one twice until you've gone through them all. No sign-up, no ads, nothing to install.
 
 Have a question idea? [Open an issue](https://github.com/ondrejsevcik/most-likely-to/issues) or send a pull request.
+
+## License
+
+Free to use, copy and change under the [MIT License](LICENSE).
