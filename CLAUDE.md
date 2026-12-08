@@ -1,0 +1,32 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+A single-page SvelteKit (TypeScript) app that shows random "Most Likely To" party-game questions. It is built to fully static files and served by Cloudflare Workers static assets at https://most-likely-to.ondrejsevcik.com. Keep changes minimal; the core flow is: page shows a question, "See next" loads another.
+
+## Commands
+
+- `npm run dev`: dev server at http://localhost:5173
+- `npm run build` / `npm run preview`: static build into `build/`, served at http://localhost:4173
+- `npm run deploy`: build and `wrangler deploy` by hand (normally Cloudflare Workers Builds deploys on push to `main`)
+- `npm run check`: `svelte-kit sync` + svelte-check type checking
+- `npm run lint`: prettier `--check` + eslint; `npm run format` auto-fixes formatting
+- `npm run test`: Playwright E2E (builds and runs `preview` on port 4173 itself; run `npx playwright install` once first). Single test: `npx playwright test -g "<test name>"`
+- `npm run test:unit`: Vitest, picks up `src/**/*.{test,spec}.{js,ts}` (none exist yet). Single file: `npx vitest run path/to/file.test.ts`
+
+Node 22.x per `engines`. Prettier style: tabs, single quotes, no trailing commas, width 100.
+
+## Architecture
+
+- `src/lib/questions.ts`: the whole question "database", a plain string array (~345 entries). It ships to the browser (the repo is open source anyway). New questions go here and should start with "Most likely to".
+- `src/routes/+page.svelte`: picks questions client-side with a shuffle bag from `src/lib/shuffle.ts` (no repeats until every question was shown). The first question is picked in `onMount`, so the prerendered HTML has an empty card.
+- `src/routes/+layout.ts` sets `prerender = true`; `@sveltejs/adapter-static` in `svelte.config.js` writes the site to `build/`. There is no server code; don't add `+server.ts` or server `load` functions.
+- `Card.svelte` / `Button.svelte` live alongside the route rather than in `$lib`. Components use Svelte 4-style `export let` props (running on Svelte 5).
+- Global styles and CSS custom properties (e.g. `--color-orange`) are in `src/routes/styles.css`; fonts come from `@fontsource` packages.
+- Deployment: `wrangler.jsonc` serves `build/` as Workers static assets on the custom domain `most-likely-to.ondrejsevcik.com`. Cloudflare Workers Builds (connected in the Cloudflare dashboard) runs `npm run build` + `npx wrangler deploy`. Analytics is Cloudflare Web Analytics, enabled in the dashboard (no snippet in the code).
+
+## Known TODOs
+
+- `src/lib/questions.ts` starts with `// TODO remove - not safe for work questions`: some questions still need an NSFW cleanup pass. Deferred; don't do it unless asked.

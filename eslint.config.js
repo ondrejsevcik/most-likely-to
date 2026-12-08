@@ -8,7 +8,7 @@ import globals from 'globals';
 
 export default [
 	{
-		ignores: ['*.cjs', '.svelte-kit/**', 'build/**', 'dist/**', '.vercel/**', 'static/**']
+		ignores: ['*.cjs', '.svelte-kit/**', 'build/**', 'dist/**', '.wrangler/**', 'static/**']
 	},
 	eslint.configs.recommended,
 	{
