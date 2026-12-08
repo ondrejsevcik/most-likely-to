@@ -6,5 +6,7 @@
 	"assets": {
 		"directory": "./build"
 	},
-	"routes": [{ "pattern": "most-likely-to.ondrejsevcik.com", "custom_domain": true }]
+	"routes": [{ "pattern": "most-likely-to.ondrejsevcik.com", "custom_domain": true }],
+	// Needed by `wrangler preview`, which Workers Builds runs for non-main branches.
+	"previews": {}
 }
