@@ -18,6 +18,16 @@ A single-page SvelteKit (TypeScript) app that shows random "Most Likely To" part
 
 Node 22.x per `engines`. Prettier style: tabs, single quotes, no trailing commas, width 100.
 
+## Public repo: no secrets or personal data
+
+This repository is public. Never commit:
+
+- Secrets: API tokens, Cloudflare or other credentials, `.env` / `.dev.vars` contents.
+- Cloudflare account details: account ID, zone ID, Worker or deployment IDs, dashboard URLs. `wrangler.jsonc` deliberately has no `account_id`; Workers Builds supplies it.
+- Personal data (PII): email addresses, phone numbers, IP addresses, real names other than the author's, screenshots of dashboards.
+
+Local secrets go in gitignored `.env` or `.dev.vars`. Before committing, check the diff for any of the above; when unsure, leave it out and ask.
+
 ## Architecture
 
 - `src/lib/questions.ts`: the whole question "database", a plain string array (~345 entries). It ships to the browser (the repo is open source anyway). New questions go here and should start with "Most likely to".
@@ -25,7 +35,7 @@ Node 22.x per `engines`. Prettier style: tabs, single quotes, no trailing commas
 - `src/routes/+layout.ts` sets `prerender = true`; `@sveltejs/adapter-static` in `svelte.config.js` writes the site to `build/`. There is no server code; don't add `+server.ts` or server `load` functions.
 - `Card.svelte` / `Button.svelte` live alongside the route rather than in `$lib`. Components use Svelte 4-style `export let` props (running on Svelte 5).
 - Global styles and CSS custom properties (e.g. `--color-orange`) are in `src/routes/styles.css`; fonts come from `@fontsource` packages.
-- Deployment: `wrangler.jsonc` serves `build/` as Workers static assets on the custom domain `most-likely-to.ondrejsevcik.com`. Cloudflare Workers Builds (connected in the Cloudflare dashboard) runs `npm run build` + `npx wrangler deploy`. Analytics is Cloudflare Web Analytics, enabled in the dashboard (no snippet in the code).
+- Deployment: `wrangler.jsonc` serves `build/` as Workers static assets on the custom domain `most-likely-to.ondrejsevcik.com`. Cloudflare Workers Builds (connected in the Cloudflare dashboard) runs `npm run build` + `npx wrangler deploy`. Analytics is server-side only: Cloudflare zone HTTP traffic analytics for `ondrejsevcik.com`, filtered by host. There is no analytics script in the page; don't add one unless asked.
 
 ## Known TODOs
 
