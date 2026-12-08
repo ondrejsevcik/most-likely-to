@@ -8,15 +8,20 @@ A single-page SvelteKit (TypeScript) app that shows random "Most Likely To" part
 
 ## Commands
 
-- `npm run dev`: dev server at http://localhost:5173
+- `npm install` once to install dependencies
+- `npm run dev`: dev server at http://localhost:5173 (`npm run dev -- --open` also opens a browser tab)
 - `npm run build` / `npm run preview`: static build into `build/`, served at http://localhost:4173
-- `npm run deploy`: build and `wrangler deploy` by hand (normally Cloudflare Workers Builds deploys on push to `main`)
+- `npm run deploy`: build and `wrangler deploy` by hand (needs `wrangler login`; normally Cloudflare Workers Builds deploys on push to `main`)
 - `npm run check`: `svelte-kit sync` + svelte-check type checking
 - `npm run lint`: prettier `--check` + eslint; `npm run format` auto-fixes formatting
 - `npm run test`: Playwright E2E (builds and runs `preview` on port 4173 itself; run `npx playwright install` once first). Single test: `npx playwright test -g "<test name>"`
 - `npm run test:unit`: Vitest, picks up `src/**/*.{test,spec}.{js,ts}` (none exist yet). Single file: `npx vitest run path/to/file.test.ts`
 
 Node 22.x per `engines`. Prettier style: tabs, single quotes, no trailing commas, width 100.
+
+## README
+
+`README.md` is for players, not developers: what the game is, how to play, the link. Keep it short and non-technical; tech stack, commands and deployment notes belong in this file. Its screenshot is `docs/screenshot.png` (a 390px-wide phone viewport at 2x, cropped to the card). If the UI changes visibly, retake it from `npm run preview`.
 
 ## Public repo: no secrets or personal data
 
