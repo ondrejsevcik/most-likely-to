@@ -15,7 +15,7 @@
 		border: 2px solid var(--color-text-dark);
 		background-color: white;
 		color: var(--color-text-dark);
-		box-shadow: var(--shadow-size) var(--shadow-size) 0 0;
+		box-shadow: var(--shadow-size) var(--shadow-size) 0 0 var(--button-shadow-color, currentColor);
 
 		font-family: Inter;
 		font-weight: 600;
