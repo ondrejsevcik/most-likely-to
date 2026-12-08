@@ -63,7 +63,6 @@ export const questions: Record<Level, string[]> = {
 		'Most likely to get into a fender bender',
 		'Most likely to get into a social media argument',
 		'Most likely to get into crossfit',
-		'Most likely to get kidnapped',
 		'Most likely to get lost in the woods',
 		'Most likely to get married abroad',
 		'Most likely to get married to a foreigner',
@@ -329,7 +328,8 @@ export const questions: Record<Level, string[]> = {
 		'Most likely to become a president',
 		'Most likely to have a family tree connected to a royal family',
 		'Most likely to fail an exam',
-		'Most likely to get dehydrated'
+		'Most likely to get dehydrated',
+		'Most likely to go to a casino'
 	],
 	spicy: [
 		'Most likely to cry when drunk',
@@ -338,8 +338,6 @@ export const questions: Record<Level, string[]> = {
 		'Most likely to get black out drunk',
 		'Most likely to get into a fight',
 		'Most likely to get kicked out of a bar',
-		'Most likely to go to a casino',
-		'Most likely to make a racist joke',
 		'Most likely to make new friends while drunk',
 		'Most likely to marry someone much older than them',
 		'Most likely to marry someone much younger than them',
@@ -349,7 +347,8 @@ export const questions: Record<Level, string[]> = {
 		'Most likely to get pregnant',
 		'Most likely to finish a bottle of liquor in one evening',
 		'Most likely to vape',
-		'Most likely to go to work straight from a night out'
+		'Most likely to go to work straight from a night out',
+		'Most likely to get kidnapped'
 	],
 	adult: [
 		'Most likely to do drugs',
@@ -363,7 +362,8 @@ export const questions: Record<Level, string[]> = {
 		'Most likely to go to a nude beach',
 		'Most likely to grow weed',
 		'Most likely to join an orgy',
-		'Most likely to flash someone'
+		'Most likely to flash someone',
+		'Most likely to make a racist joke'
 	]
 };
 
